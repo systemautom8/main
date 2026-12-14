@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europe trip data calculator</title>
+<meta name="description" content="Estimate what mobile data will cost on your Europe trip, and compare a pay-as-you-go eSIM with fixed bundles and an unlimited plan before you buy.">
+<link rel="canonical" href="https://systemautom8.github.io/main/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What will data cost on your Europe trip?">
+<meta property="og:description" content="Compare a pay-as-you-go eSIM with fixed bundles and an unlimited plan for your Europe trip, priced by country, trip length and how you use your phone.">
+<meta property="og:url" content="https://systemautom8.github.io/main/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eff2);--sea:light-dark(#bfe3ee,#11323e);--panel:light-dark(#ffffff,#132a35);--line:light-dark(#a8551b,#d3925f);--acc:light-dark(#d6127e,#ff5aa9);--mute:light-dark(#4b5d66,#a3b7bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .45em}h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-block:14px;border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:19px;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
+nav a{text-decoration:none;padding:10px 0}
+.disc{margin:6px auto 0;max-width:1240px}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <a class="brand" href="#calc">Moonshot Travel</a>
+    <nav><a href="#calc">Calculator</a><a href="#other">When to pick something else</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></nav>
+  </div>
+  <p class="disc note">We may earn a commission when you buy through links or codes on this page, at no extra cost to you. It never changes which option the calculator shows as lowest.</p>
+</header>
+
+<style>
+.hero{background:var(--sea)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;max-width:20ch}
+.lede{max-width:62ch;margin:0 0 24px;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:18px;font-weight:800}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:800;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:44px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip small{color:var(--mute);font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.85}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:150px;accent-color:var(--acc);height:44px}
+input[type=number]{width:96px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel);color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:480px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg button{min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;padding:6px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.big{font-size:clamp(38px,5vw,52px);font-weight:800;line-height:1}
+.opt{margin:16px 0}
+.lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.lab b{font-size:20px}
+.bar{height:14px;background:var(--sea);border-radius:7px;margin:6px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--line);border-radius:7px}
+.win .bar i{background:var(--acc)}
+.win .lab b{color:var(--acc)}
+.opt p{margin:0;font-size:14px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--acc);cursor:pointer}
+.pri{background:var(--acc);color:#fff}
+.btn[hidden]{display:none}
+.sec{background:transparent;color:var(--ink)}
+</style>
+<section class="band hero" id="calc">
+  <div class="wrap">
+    <h1>What will data cost on your Europe trip?</h1>
+    <p class="lede">Pick where you're going, for how long, and how you use your phone. We compare NXTL's pay-as-you-go eSIM with Yesim's and Maya's fixed bundles and Maya's unlimited plan.</p>
+    <div class="grid">
+      <form class="card" id="f">
+        <fieldset><legend>Countries</legend><div class="chips" id="chips"></div></fieldset>
+        <fieldset><legend>Trip length</legend>
+          <div class="row"><input type="range" id="days" min="1" max="60" value="10" aria-label="Trip length in days"><input type="number" id="daysn" min="1" max="60" value="10" aria-label="Days"><span>days</span></div>
+        </fieldset>
+        <fieldset><legend>How you use data</legend>
+          <div class="seg" id="use"></div>
+          <div class="row" id="customrow" hidden style="margin-top:10px"><input type="number" id="gbday" min="0.1" max="10" step="0.1" value="1" aria-label="GB per day"><span>GB per day</span></div>
+        </fieldset>
+      </form>
+      <div class="card" aria-live="polite">
+        <h3>Your trip</h3>
+        <div class="big" id="gb"></div>
+        <p class="note" id="gbnote" style="margin:6px 0 0"></p>
+        <div id="opts"></div>
+        <div class="cta"><a class="btn pri" id="go" href="https://nxtlsim.com/?ref=ipkhexqr" rel="sponsored noopener">Get NXTL with code moonshot</a><button class="btn sec" id="copy" type="button">Copy code</button></div>
+        <p class="note">Code <b>moonshot</b> takes 10% off NXTL's $11.99 starter eSIM, which includes $10 of balance. NXTL costs use each country's cheapest published network rate; other networks can cost several times more. Bundle prices include adding a second plan when that works out cheaper. Maya's Europe plans cover 41 countries; Yesim's Europe &amp; UK plans cover 33, not Turkey or Albania. Prices checked December 13, 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+.three div{border-top:3px solid var(--line);padding-top:12px}
+.three h3{font-size:20px;font-weight:800}
+.three p{margin:0}
+</style>
+<section class="band" id="other">
+  <div class="wrap">
+    <h2>When pay-as-you-go isn't the best pick</h2>
+    <div class="three">
+      <div><h3>You stream a lot</h3><p>Maya Mobile's unlimited plans give 5 GB a day at full speed, then 3 Mbps, for a fixed price by trip length, in 167 countries.</p></div>
+      <div><h3>You want a set amount of data</h3><p>Fixed bundles from Maya Mobile and Yesim mean there's no balance to watch. Maya's Europe plans cover 41 countries, including Turkey and Albania; Yesim's cover 33.</p></div>
+      <div><h3>You're heading outside Europe</h3><p>NXTL's per-GB rates are much higher in some places, such as Japan ($2.41), Mexico ($2.30) and the UAE ($4.99). Compare a bundle or Maya's unlimited first.</p></div>
+    </div>
+    <p class="note" style="margin-top:20px">NXTL is a newer, smaller provider (launched in 2025), and it's data-only: keep your own line for calls and texts on a dual-SIM phone.</p>
+  </div>
+</section>
+
+<style>
+.setup{background:var(--sea)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;padding:0;margin:0}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{list-style:none;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:8px}
+.steps b{display:block;font-size:17px}
+</style>
+<section class="band setup" id="setup">
+  <div class="wrap">
+    <h2>Set it up in four steps</h2>
+    <ol class="steps">
+      <li><b>Check your phone</b>It must be carrier-unlocked and support eSIM. NXTL keeps a <a href="https://nxtlsim.com/esim-compatible-devices/">compatible device list</a>.</li>
+      <li><b>Buy the starter eSIM</b>$11.99 with $10 of balance included. Code moonshot takes 10% off.</li>
+      <li><b>Install before you fly</b>Set network routing to "Cheapest", and turn off data roaming on your home line.</li>
+      <li><b>Top up only if needed</b>Data is billed by the kilobyte, and whatever is left stays for your next trip.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.faq{max-width:820px}
+details{border-bottom:1.5px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 10px}
+</style>
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <h2>Questions travelers ask</h2>
+    <details open><summary>Does the balance expire?</summary><p>NXTL says no: unused balance stays on your account for your next trip.</p></details>
+    <details><summary>Does one eSIM work across several countries?</summary><p>Yes. One eSIM and one balance work in 180+ countries, and each country bills at the rate of the network you connect to.</p></details>
+    <details><summary>How much data will I use?</summary><p>NXTL's own guide puts typical trips at about 1 GB a week for messaging and maps, 3 GB for everyday use, and 5 GB for video and remote work.</p></details>
+    <details><summary>Can I use my phone as a hotspot?</summary><p>Yes. NXTL sets no tethering limits of its own, though some phones restrict it.</p></details>
+    <details><summary>What if it won't connect?</summary><p>NXTL's Connectivity Guarantee promises a refund or a fix if support can't get data working in a supported destination after troubleshooting and trying other networks, under its published conditions.</p></details>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer p{max-width:900px;font-size:14px;margin:0 0 10px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p><b>Disclosure:</b> we may earn a commission when you buy through links or codes on this page, including NXTL's code moonshot, at no extra cost to you. Prices change often, so check before you buy.</p>
+    <p>Sources, checked December 13, 2026: <a href="https://nxtlsim.com/esim-destinations/">NXTL rates by destination</a> · <a href="https://nxtlsim.com/esim/europe-esim/">NXTL Europe guide</a> · <a href="https://yesim.app/regions/europe-esim/30days-10gb-esim-data-plan/">Yesim Europe &amp; UK plans</a> · <a href="https://maya.net/plans/europe">Maya Europe and unlimited plans</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const C=[["United Kingdom",.62],["France",.63],["Italy",.65],["Spain",.65],["Portugal",.63],["Germany",.66],["Netherlands",.65],["Belgium",.63],["Switzerland",.64],["Austria",.63],["Czech Republic",.63],["Croatia",.62],["Greece",.61],["Turkey",.5],["Denmark",.63],["Finland",.61],["Estonia",.61],["Bulgaria",.63],["Cyprus",.64],["Albania",.82]];
+const U=[["light","Light","1 GB a week",1],["every","Everyday","3 GB a week",3],["heavy","Heavy","5 GB a week",5],["custom","Custom","GB per day",0]];
+const YES=[[1,2.75],[5,10.56],[10,17.6],[20,24.2],[30,30.8]];
+const YES_NO=["Turkey","Albania"];
+const MEU=[[3,[[1,4.79],[3,4.99]]],[7,[[1,4.79],[3,4.99],[5,11.49],[10,11.79],[20,15.29]]],[14,[[1,4.79],[3,4.99],[5,12.49],[10,12.79],[20,15.79]]],[15,[[1,4.79],[3,4.99],[5,12.49],[10,12.79],[20,15.79],[50,46.99]]],[30,[[1,8.29],[3,8.49],[5,12.49],[10,12.79],[20,16.29],[50,46.99]]],[45,[[1,8.29],[3,8.49],[5,21.29],[10,21.49],[20,21.79],[50,46.99]]],[60,[[3,8.49],[5,21.29],[10,21.49],[20,21.79],[50,46.99]]]];
+const MUN=[[3,9.99],[7,19.99],[14,27.99],[30,49.99]];
+const LINK={nxtl:"https://nxtlsim.com/?ref=ipkhexqr",yesim:"https://yesim.app/regions/europe-esim/30days-10gb-esim-data-plan/",maya:"https://maya.net/plans/europe"};
+const CTA={nxtl:"Get NXTL with code moonshot",yesim:"See Yesim's Europe plans",maya:"See Maya's Europe plans"};
+const PRICE=11.99,OFF=.1,BAL=10,KEY="tripcalc1",DEF=["France","Italy","Spain"];
+let s={c:DEF.slice(),d:10,u:"every",g:1};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.c))s={...s,...v}}catch(e){}
+const $=id=>document.getElementById(id);
+const usd=n=>"$"+n.toFixed(2);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+function chips(){$("chips").innerHTML=C.map(([n,r])=>`<button type="button" class="chip" aria-pressed="${s.c.includes(n)}" data-n="${n}">${n} <small>$${r.toFixed(2)}/GB</small></button>`).join("")}
+function use(){$("use").innerHTML=U.map(([k,l,t])=>`<button type="button" aria-pressed="${s.u===k}" data-k="${k}">${l}<small>${t}</small></button>`).join("");$("customrow").hidden=s.u!=="custom"}
+function mix(plans,need){
+  const N=Math.max(1,Math.ceil(need-1e-9)),dp=[0],pk=[-1];
+  for(let x=1;x<=N;x++){dp[x]=Infinity;pk[x]=-1;
+    plans.forEach(([g,p],i)=>{const v=dp[Math.max(0,x-g)]+p;if(v<dp[x]-1e-9){dp[x]=v;pk[x]=i}})}
+  const n=plans.map(()=>0);for(let x=N;x>0;x=Math.max(0,x-plans[pk[x]][0]))n[pk[x]]++;
+  return {p:Math.round(dp[N]*100)/100,n,k:n.reduce((a,c)=>a+c,0)};
+}
+const desc=(plans,n,u)=>plans.map(([g],i)=>n[i]?(n[i]>1?n[i]+" × ":"")+g+u:"").filter(Boolean).reverse().join(" + ");
+const next=" Add the next one when the first runs out.";
+function yesim(gb,d,list){
+  const out=list.map(([n])=>n).filter(n=>YES_NO.includes(n));
+  if(out.length)return {p:Infinity,t:"Yesim's Europe & UK plans don't cover "+out.join(" or ")+"."};
+  const b=Math.ceil(d/30),m=mix(YES,gb/b);
+  const t=b>1?b+" back-to-back 30-day sets of "+desc(YES,m.n," GB")+".":"Europe & UK plan"+(m.k>1?"s":"")+": "+desc(YES,m.n," GB")+", valid 30 days."+(m.k>1?next:"");
+  return {p:Math.round(m.p*b*100)/100,t};
+}
+function maya(gb,d){
+  const tier=(MEU.find(([x])=>x>=d)||MEU[MEU.length-1])[1],e=mix(tier,gb),u=mix(MUN,d);
+  if(e.p<=u.p)return {p:e.p,t:"Europe plan"+(e.k>1?"s":"")+" (41 countries): "+desc(tier,e.n," GB")+"."+(e.k>1?next:"")};
+  return {p:u.p,t:"Unlimited: "+desc(MUN,u.n,"-day")+" plan"+(u.k>1?"s":"")+", 5 GB a day at full speed, then 3 Mbps."};
+}
+function calc(){
+  const pw=(U.find(x=>x[0]===s.u)||U[1])[3];
+  const gb=s.u==="custom"?s.g*s.d:pw*s.d/7;
+  const sel=C.filter(([n])=>s.c.includes(n)),none=!sel.length;
+  const list=none?C.filter(([n])=>DEF.includes(n)):sel;
+  const rate=list.reduce((a,[,r])=>a+r,0)/list.length;
+  const data=gb*rate,up=Math.round(PRICE*(1-OFF)*100)/100,top=Math.max(0,data-BAL),cash=up+top,left=Math.max(0,BAL-data);
+  const a=yesim(gb,s.d,list),h=maya(gb,s.d);
+  const o=[
+    ["NXTL pay-as-you-go",cash,top>0?`Starter eSIM ${usd(up)} plus about ${usd(top)} of top-ups.`:`Starter eSIM ${usd(up)}. This trip uses about ${usd(data)} of the $10 balance, and ${usd(left)} stays for your next trip.`,"nxtl"],
+    ["Yesim bundle",a.p,a.t,"yesim"],
+    ["Maya Mobile",h.p,h.t,"maya"]
+  ];
+  const ok=o.filter(x=>isFinite(x[1])),min=Math.min(...ok.map(x=>x[1])),max=Math.max(...ok.map(x=>x[1]));
+  $("gb").textContent=(gb<10?gb.toFixed(1):Math.round(gb))+" GB";
+  $("gbnote").textContent=(none?"No country picked, so this assumes France, Italy and Spain. ":"")+`${s.d} day${s.d>1?"s":""} in ${list.length} countr${list.length>1?"ies":"y"}, at about ${usd(rate)} per GB with NXTL.`;
+  $("opts").innerHTML=o.map(([n,p,t])=>`<div class="opt${p===min?" win":""}"><div class="lab"><span>${n}${p===min?" · lowest":""}</span><b>${isFinite(p)?usd(p):"Not covered"}</b></div><div class="bar"><i style="width:${isFinite(p)?Math.max(4,p/max*100):0}%"></i></div><p>${t}</p></div>`).join("");
+  const k=o.find(x=>x[1]===min)[3];
+  $("go").href=LINK[k];$("go").textContent=CTA[k];$("copy").hidden=k!=="nxtl";
+  save();
+}
+chips();use();
+$("days").value=$("daysn").value=s.d;$("gbday").value=s.g;
+calc();
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const n=b.dataset.n;s.c=s.c.includes(n)?s.c.filter(x=>x!==n):[...s.c,n];b.setAttribute("aria-pressed",s.c.includes(n));calc()});
+$("use").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;s.u=b.dataset.k;use();calc()});
+const setD=v=>{s.d=Math.min(60,Math.max(1,Math.round(+v||1)));$("days").value=$("daysn").value=s.d;calc()};
+$("days").addEventListener("input",e=>setD(e.target.value));
+$("daysn").addEventListener("change",e=>setD(e.target.value));
+$("gbday").addEventListener("change",e=>{s.g=Math.min(10,Math.max(.1,+e.target.value||1));e.target.value=s.g;calc()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("moonshot");b.textContent="Copied"}catch(err){b.textContent="Code: moonshot"}});
+}
+</script>
+</body>
+</html>
