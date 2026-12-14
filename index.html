@@ -190,7 +190,9 @@ const YES=[[1,2.75],[5,10.56],[10,17.6],[20,24.2],[30,30.8]];
 const YES_NO=["Turkey","Albania"];
 const MEU=[[3,[[1,4.79],[3,4.99]]],[7,[[1,4.79],[3,4.99],[5,11.49],[10,11.79],[20,15.29]]],[14,[[1,4.79],[3,4.99],[5,12.49],[10,12.79],[20,15.79]]],[15,[[1,4.79],[3,4.99],[5,12.49],[10,12.79],[20,15.79],[50,46.99]]],[30,[[1,8.29],[3,8.49],[5,12.49],[10,12.79],[20,16.29],[50,46.99]]],[45,[[1,8.29],[3,8.49],[5,21.29],[10,21.49],[20,21.79],[50,46.99]]],[60,[[3,8.49],[5,21.29],[10,21.49],[20,21.79],[50,46.99]]]];
 const MUN=[[3,9.99],[7,19.99],[14,27.99],[30,49.99]];
-const LINK={nxtl:"https://nxtlsim.com/?ref=ipkhexqr",yesim:"https://yesim.app/regions/europe-esim/30days-10gb-esim-data-plan/",maya:"https://maya.net/plans/europe"};
+const TP="https://tp.media/r?campaign_id=224&marker=822229&p=5998&sub_id=calc&trs=617383&u=";
+const ylink=g=>TP+encodeURIComponent("https://yesim.app/regions/europe-esim/"+(g?"30days-"+g+"gb-esim-data-plan/":""));
+const LINK={nxtl:"https://nxtlsim.com/?ref=ipkhexqr",yesim:ylink(0),maya:"https://maya.net/plans/europe"};
 const CTA={nxtl:"Get NXTL with code moonshot",yesim:"See Yesim's Europe plans",maya:"See Maya's Europe plans"};
 const PRICE=11.99,OFF=.1,BAL=10,KEY="tripcalc1",DEF=["France","Italy","Spain"];
 let s={c:DEF.slice(),d:10,u:"every",g:1};
@@ -214,7 +216,7 @@ function yesim(gb,d,list){
   if(out.length)return {p:Infinity,t:"Yesim's Europe & UK plans don't cover "+out.join(" or ")+"."};
   const b=Math.ceil(d/30),m=mix(YES,gb/b);
   const t=b>1?b+" back-to-back 30-day sets of "+desc(YES,m.n," GB")+".":"Europe & UK plan"+(m.k>1?"s":"")+": "+desc(YES,m.n," GB")+", valid 30 days."+(m.k>1?next:"");
-  return {p:Math.round(m.p*b*100)/100,t};
+  return {p:Math.round(m.p*b*100)/100,t,g:YES.filter((x,i)=>m.n[i]).map(x=>x[0]).pop()};
 }
 function maya(gb,d){
   const tier=(MEU.find(([x])=>x>=d)||MEU[MEU.length-1])[1],e=mix(tier,gb),u=mix(MUN,d);
@@ -239,7 +241,8 @@ function calc(){
   $("gbnote").textContent=(none?"No country picked, so this assumes France, Italy and Spain. ":"")+`${s.d} day${s.d>1?"s":""} in ${list.length} countr${list.length>1?"ies":"y"}, at about ${usd(rate)} per GB with NXTL.`;
   $("opts").innerHTML=o.map(([n,p,t])=>`<div class="opt${p===min?" win":""}"><div class="lab"><span>${n}${p===min?" · lowest":""}</span><b>${isFinite(p)?usd(p):"Not covered"}</b></div><div class="bar"><i style="width:${isFinite(p)?Math.max(4,p/max*100):0}%"></i></div><p>${t}</p></div>`).join("");
   const k=o.find(x=>x[1]===min)[3];
-  $("go").href=LINK[k];$("go").textContent=CTA[k];$("copy").hidden=k!=="nxtl";
+  const y=k==="yesim"&&a.g;
+  $("go").href=y?ylink(a.g):LINK[k];$("go").textContent=y?"See Yesim's "+a.g+" GB plan":CTA[k];$("copy").hidden=k!=="nxtl";
   save();
 }
 chips();use();
