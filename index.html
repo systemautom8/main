@@ -108,6 +108,7 @@ input[type=number]{width:96px;min-height:44px;border:1.5px solid var(--line);bor
         <div class="big" id="gb"></div>
         <p class="note" id="gbnote" style="margin:6px 0 0"></p>
         <div id="opts"></div>
+        <p class="note" id="carrier" style="margin:12px 0 0"></p>
         <div class="cta"><a class="btn pri" id="go" href="https://nxtlsim.com/?ref=ipkhexqr" rel="sponsored noopener">Get NXTL with code moonshot</a><button class="btn sec" id="copy" type="button">Copy code</button></div>
         <p class="note">Code <b>moonshot</b> takes 10% off NXTL's $11.99 starter eSIM, which includes $10 of balance. NXTL costs use each country's cheapest published network rate; other networks can cost several times more. Bundle prices include adding a second plan when that works out cheaper. Maya's Europe plans cover 41 countries; Yesim's Europe &amp; UK plans cover 33, not Turkey or Albania. Prices checked December 13, 2026.</p>
       </div>
@@ -180,7 +181,7 @@ footer p{max-width:900px;font-size:14px;margin:0 0 10px}
 <footer class="band">
   <div class="wrap">
     <p><b>Disclosure:</b> we may earn a commission when you buy through links or codes on this page, including NXTL's code moonshot, at no extra cost to you. Prices change often, so check before you buy.</p>
-    <p>Sources, checked December 13, 2026: <a href="https://nxtlsim.com/esim-destinations/">NXTL rates by destination</a> · <a href="https://nxtlsim.com/esim/europe-esim/">NXTL Europe guide</a> · <a href="https://yesim.app/regions/europe-esim/30days-10gb-esim-data-plan/">Yesim Europe &amp; UK plans</a> · <a href="https://maya.net/plans/europe">Maya Europe and unlimited plans</a></p>
+    <p>Sources, checked December 13, 2026: <a href="https://nxtlsim.com/esim-destinations/">NXTL rates by destination</a> · <a href="https://nxtlsim.com/esim/europe-esim/">NXTL Europe guide</a> · <a href="https://yesim.app/regions/europe-esim/30days-10gb-esim-data-plan/">Yesim Europe &amp; UK plans</a> · <a href="https://maya.net/plans/europe">Maya Europe and unlimited plans</a> · <a href="https://att.com/international/day-pass/terms-conditions">AT&amp;T International Day Pass</a> and <a href="https://www.verizon.com/plans/international/international-travel/travel-pass">Verizon TravelPass</a> (checked December 14, 2026)</p>
   </div>
 </footer>
 
@@ -244,6 +245,7 @@ function calc(){
   $("opts").innerHTML=o.map(([n,p,t])=>`<div class="opt${p===min?" win":""}"><div class="lab"><span>${n}${p===min?" · lowest":""}</span><b>${isFinite(p)?usd(p):"Not covered"}</b></div><div class="bar"><i style="width:${isFinite(p)?Math.max(4,p/max*100):0}%"></i></div><p>${t}</p></div>`).join("");
   const k=o.find(x=>x[1]===min)[3];
   const y=k==="yesim"&&a.g;
+  $("carrier").textContent="Carrier day pass instead: "+(s.d<=10?`${usd(12*s.d)} for one line with AT&T or Verizon, at $12 a day.`:`${usd(12*s.d)} for one line with Verizon at $12 a day, or from ${usd(120*Math.ceil(s.d/31))} with AT&T, which charges at most 10 days per bill period.`)+" Some plans include a few free days.";
   $("go").href=y?ylink(a.g):LINK[k];$("go").textContent=y?"See Yesim's "+a.g+" GB plan":CTA[k];$("copy").hidden=k!=="nxtl";
   save();
 }
