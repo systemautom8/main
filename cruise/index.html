@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europe cruise data calculator: ship Wi-Fi vs cruise eSIM vs your carrier</title>
+<meta name="description" content="Price phone data for your Europe cruise four ways: ship Wi-Fi, your carrier's day passes, a cruise eSIM for sea days, or one eSIM for sea and port.">
+<link rel="canonical" href="https://systemautom8.github.io/main/cruise/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What will phone data cost on your Europe cruise?">
+<meta property="og:description" content="Ship Wi-Fi, carrier day passes and cruise eSIMs priced for your own cruise length, sea days and phones.">
+<meta property="og:url" content="https://systemautom8.github.io/main/cruise/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eff2);--sea:light-dark(#bfe3ee,#11323e);--panel:light-dark(#ffffff,#132a35);--line:light-dark(#a8551b,#d3925f);--acc:light-dark(#d6127e,#ff5aa9);--mute:light-dark(#4b5d66,#a3b7bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .45em}h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-block:14px;border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:19px;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
+nav a{text-decoration:none;padding:10px 0}
+.disc{margin:6px auto 0;max-width:1240px}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <a class="brand" href="https://systemautom8.github.io/main/">Moonshot Travel</a>
+    <nav><a href="#calc">Cruise calculator</a><a href="#how">How data works at sea</a><a href="#setup">Setup</a><a href="#faq">FAQ</a><a href="https://systemautom8.github.io/main/">Europe trip calculator</a></nav>
+  </div>
+  <p class="disc note">We may earn a commission when you buy through links on this page, at no extra cost to you. It never changes which option the calculator shows as lowest.</p>
+</header>
+
+<style>
+.hero{background:var(--sea)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;max-width:22ch}
+.lede{max-width:64ch;margin:0 0 24px;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:18px;font-weight:800}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend,.lbl{font-weight:800;margin-bottom:8px;padding:0;display:block}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:150px;accent-color:var(--acc);height:44px}
+input[type=number],select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel);color:var(--ink)}
+input[type=number]{width:96px}
+select{width:100%}
+@media(max-width:480px){input[type=range]{min-width:100px}input[type=number]{width:76px}input#wifi{width:96px}.row>span:not(.hint){white-space:nowrap}}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:480px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg button{min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;padding:6px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--acc)}
+.big{font-size:clamp(38px,5vw,52px);font-weight:800;line-height:1}
+.opt{margin:16px 0}
+.lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.lab b{font-size:20px}
+.bar{height:14px;background:var(--sea);border-radius:7px;margin:6px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--line);border-radius:7px}
+.win .bar i{background:var(--acc)}
+.win .lab b{color:var(--acc)}
+.opt p{margin:0;font-size:14px;color:var(--mute)}
+.opt p a{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--acc);cursor:pointer}
+.pri{background:var(--acc);color:#fff}
+.btn[hidden]{display:none}
+.sec{background:transparent;color:var(--ink)}
+.tip{margin:14px 0 0;font-weight:600}
+.tip[hidden]{display:none}
+</style>
+<section class="band hero" id="calc">
+  <div class="wrap">
+    <h1>What will phone data cost on your Europe cruise?</h1>
+    <p class="lede">At sea your phone can't reach land towers. The ship sells Wi-Fi, your carrier sells day passes, and cruise eSIMs use the ship's own cell network. Enter your cruise and we price all four ways, including data for port days.</p>
+    <div class="grid">
+      <form class="card" id="f">
+        <fieldset><label class="lbl" for="line">Cruise line</label><select id="line"></select></fieldset>
+        <fieldset><legend>Cruise length</legend>
+          <div class="row"><input type="range" id="days" min="2" max="30" value="7" aria-label="Cruise length in days"><input type="number" id="daysn" min="2" max="30" value="7" aria-label="Cruise days"><span>days</span></div>
+        </fieldset>
+        <fieldset><legend>Days at sea</legend>
+          <div class="row"><input type="range" id="sea" min="0" max="7" value="3" aria-label="Days at sea"><input type="number" id="sean" min="0" max="30" value="3" aria-label="Sea days"><span>sea days</span></div>
+          <p class="note" id="portnote" style="margin:4px 0 0"></p>
+        </fieldset>
+        <fieldset><legend>How you use data</legend>
+          <div class="seg" id="use"></div>
+          <div class="row" id="customrow" hidden style="margin-top:10px"><input type="number" id="gbday" min="0.1" max="5" step="0.1" value="1" aria-label="GB per day"><span>GB per day</span></div>
+        </fieldset>
+        <fieldset><legend>Your phone carrier</legend><div class="seg" id="car"></div></fieldset>
+        <fieldset><legend>Phones</legend>
+          <div class="row"><input type="number" id="phones" min="1" max="6" value="1" aria-label="Number of phones"><span class="hint">each needs its own plan or Wi-Fi package</span></div>
+        </fieldset>
+        <fieldset><label class="lbl" for="wifi">Ship Wi-Fi, per device per day</label>
+          <div class="row"><span>$</span><input type="number" id="wifi" min="0" max="80" step="0.01" value="28.99" aria-describedby="wifinote"></div>
+          <p class="note" id="wifinote" style="margin:4px 0 0"></p>
+        </fieldset>
+        <fieldset style="margin:0"><label class="check"><input type="checkbox" id="tr"> The cruise stops in Turkey or Albania</label></fieldset>
+      </form>
+      <div class="card" aria-live="polite">
+        <h3>Your cruise</h3>
+        <div class="big" id="gb"></div>
+        <p class="note" id="gbnote" style="margin:6px 0 0"></p>
+        <div id="opts"></div>
+        <div class="cta"><a class="btn pri" id="go" href="https://saily.tpx.li/lrbN3sD9" rel="sponsored noopener">Get Saily's cruise plan</a><a class="btn sec" id="go2" href="https://systemautom8.github.io/main/" rel="sponsored noopener">Port-day eSIM</a></div>
+        <p class="tip" id="tip" hidden></p>
+        <p class="note">Prices are per phone and assume the same data use every day. Saily's cruise plans work at sea only; GigSky's Cruise + Europe plans work at sea and in 49 countries. Port days use a Europe eSIM: Maya's plans cover 41 countries, Yesim's cover 33 but not Turkey or Albania. Ship Wi-Fi prices change by sailing, so check your cruise planner. Prices checked December 14, 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+.three div{border-top:3px solid var(--line);padding-top:12px}
+.three h3{font-size:20px;font-weight:800}
+.three p{margin:0}
+</style>
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How phone data works on a cruise</h2>
+    <div class="three">
+      <div><h3>At sea</h3><p>Ships run their own cell network, which shows up as "Cellular at Sea", "901-18" or "WMS". Cruise eSIMs connect to it once the ship is about 12 nautical miles from shore. It's satellite-backed, so it costs far more than land data.</p></div>
+      <div><h3>In port</h3><p>Near land your phone switches to local networks, where a regular Europe eSIM costs a few dollars. Ship Wi-Fi still works while you're on board, but not once you walk off the ship.</p></div>
+      <div><h3>Avoid a surprise bill</h3><p>Without a pass, AT&amp;T charges $2.05 per MB on a ship, and T-Mobile has no data plan at sea at all. Turn off data roaming on your main line before you board, or keep it in airplane mode.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.setup{background:var(--sea)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;padding:0;margin:0}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{list-style:none;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:8px}
+.steps b{display:block;font-size:17px}
+</style>
+<section class="band setup" id="setup">
+  <div class="wrap">
+    <h2>Set it up in four steps</h2>
+    <ol class="steps">
+      <li><b>Check your ship</b>Saily lists 28 cruise lines; GigSky lists about 40 lines and 290+ ships. Make sure yours is on the list before you buy.</li>
+      <li><b>Install at home</b>Your phone must be carrier-unlocked and support eSIM. Install the eSIM on Wi-Fi before you travel.</li>
+      <li><b>Silence your main line</b>Turn off data roaming on your home SIM before you board, so it never touches the ship's network.</li>
+      <li><b>Let it connect</b>Set the eSIM as your data line. It connects once the ship is out at sea; switch to the port eSIM when you dock.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.faq{max-width:820px}
+details{border-bottom:1.5px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 10px}
+</style>
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <h2>Questions cruisers ask</h2>
+    <details open><summary>Will a cruise eSIM work in my cabin?</summary><p>Often, but not always. The ship's network comes from antennas on board, and steel walls weaken it; GigSky says its signal is best in open areas and on deck. Ship Wi-Fi reaches every cabin.</p></details>
+    <details><summary>Can I try one before I sail?</summary><p>GigSky offers a free 100 MB cruise trial for 7 days, with no credit card. Saily's cruise plans can be bought up to 180 days ahead and start when the ship first reaches open water.</p></details>
+    <details><summary>Can I call and text with a cruise eSIM?</summary><p>They're data only. Use WhatsApp, iMessage, FaceTime or similar apps over data, and keep your home line switched off for roaming.</p></details>
+    <details><summary>When is ship Wi-Fi the better buy?</summary><p>When your fare includes it, or when you stream all day on several devices. Most lines charge less if you buy the package before you sail, and multi-device packages cost less per device.</p></details>
+    <details><summary>What do AT&amp;T and Verizon charge?</summary><p>AT&amp;T's International Day Pass costs $20 a day on more than 400 ships, covers land the same day, and includes 500 MB a day at high speed. Verizon's Cruise Daily Pass costs $20 a day at sea with 0.5 GB at high speed, then slower data. Both charge only on days you use your phone.</p></details>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer p{max-width:900px;font-size:14px;margin:0 0 10px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p><b>Disclosure:</b> we may earn a commission when you buy through links on this page, including Saily, GigSky and Yesim, at no extra cost to you. Prices change often, so check before you buy.</p>
+    <p>Sources, checked December 14, 2026: <a href="https://www.gigsky.com/data-cruises">GigSky Cruise + Europe plans</a> · <a href="https://saily.com/esim-cruise-ships/">Saily cruise plans and lines</a> · <a href="https://cruise.blog/2026/03/royal-caribbean-internet-package-guide">Royal Caribbean Wi-Fi</a> · <a href="https://www.cruisecritic.com/articles/norwegian-cruise-line-internet-packages-and-prices">Norwegian Wi-Fi</a> · <a href="https://cruisefever.net/wi-fi-on-a-cruise-ship-cost-of-internet-for-each-cruise-line/">Carnival Wi-Fi</a> · <a href="https://www.cruisecritic.com/news/cruisers-react-spikes-onboard-wi-fi-prices">MSC and Disney Wi-Fi</a> · <a href="https://saily.com/blog/internet-on-cruise-ships/">Cunard Wi-Fi</a> · <a href="https://www.att.com/wireless/what-is-cellular-at-sea/">AT&amp;T at sea</a> · <a href="https://www.att.com/cruisedpterms">AT&amp;T pay-per-use rates</a> · <a href="https://www.verizon.com/plans/international/international-travel/cruise-and-inflight">Verizon Cruise Daily Pass</a> · <a href="https://www.ncl.com/au/en/faq/is-cellular-service-available-onboard">AT&amp;T and Verizon land rates</a> · <a href="https://saily.com/blog/t-mobile-cruise-package/">T-Mobile at sea</a> · <a href="https://maya.net/plans/europe">Maya Europe plans</a> · <a href="https://yesim.app/regions/europe-esim/">Yesim Europe &amp; UK plans</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const SAILY=[[0.5,1,16.99],[1,7,29.99],[3,30,51.99],[5,30,69.99],[10,30,109.99]];
+const GIG=[[0.5,1,20.99],[1,7,36.99],[3,15,71.99],[5,30,114.99],[10,30,198.99]];
+const YES=[[1,2.75],[5,10.56],[10,17.6],[20,24.2],[30,30.8]];
+const MEU=[[3,[[1,4.79],[3,4.99]]],[7,[[1,4.79],[3,4.99],[5,11.49],[10,11.79],[20,15.29]]],[14,[[1,4.79],[3,4.99],[5,12.49],[10,12.79],[20,15.79]]],[15,[[1,4.79],[3,4.99],[5,12.49],[10,12.79],[20,15.79],[50,46.99]]],[30,[[1,8.29],[3,8.49],[5,12.49],[10,12.79],[20,16.29],[50,46.99]]]];
+const TYP="Typical price; check your cruise planner. If your fare includes Wi-Fi, enter 0.";
+const LINES=[
+ ["Royal Caribbean",1,1,28.99,28.99,"VOOM Surf + Stream for one device, a typical price; buying before you sail is often cheaper."],
+ ["MSC Cruises",1,1,28.99,30.99,"Browse or Browse & Stream for one device: the 7-night list price per day; sales often cut 20% or more."],
+ ["Norwegian Cruise Line",1,1,29.99,39.99,"Voyage or Streaming Voyage Wi-Fi Pass, per day."],
+ ["Carnival",1,1,23.80,25.50,"Value or Premium plan for one device, starting price per day."],
+ ["Celebrity Cruises",1,1,25,30,TYP],
+ ["Princess Cruises",1,1,25,30,TYP],
+ ["Disney Cruise Line",1,1,30,49,"Internet or Internet + Streaming for one device, per day."],
+ ["Holland America Line",1,1,25,30,TYP],
+ ["Virgin Voyages",1,1,25,30,TYP],
+ ["Oceania Cruises",1,1,25,30,TYP],
+ ["TUI Cruises",1,1,25,30,TYP],
+ ["Fred. Olsen Cruise Lines",1,1,25,30,TYP],
+ ["Hapag-Lloyd Cruises",1,1,25,30,TYP],
+ ["Azamara",1,1,25,30,TYP],
+ ["Explora Journeys",1,1,25,30,TYP],
+ ["Regent Seven Seas",1,1,25,30,TYP],
+ ["Seabourn",1,1,25,30,TYP],
+ ["Silversea",1,1,25,30,TYP],
+ ["Windstar Cruises",1,1,25,30,TYP],
+ ["Costa Cruises",0,1,25,30,TYP],
+ ["AIDA Cruises",0,1,25,30,TYP],
+ ["P&O Cruises",0,1,25,30,TYP],
+ ["Cunard",0,1,20,30,"From $20 a day (November 2026); streaming tiers cost more. Check your cruise planner."],
+ ["Viking Ocean Cruises",0,1,25,30,TYP],
+ ["Marella Cruises",0,1,25,30,TYP],
+ ["Another line, or not sure",2,2,25,30,TYP]
+];
+const U=[["light","Light","Messages, maps",.15],["every","Everyday","+ social, photos",.4],["heavy","Heavy","Video calls, streaming",1.5],["custom","Custom","GB per day",0]];
+const CAR=[["att","AT&T",20,12],["vz","Verizon",20,12],["tm","T-Mobile",null,null],["other","Other",null,null]];
+const L={saily:"https://saily.tpx.li/lrbN3sD9",gig:"https://gigsky.tpx.li/lNRIjHWy",maya:"https://maya.net/plans/europe"};
+const TP="https://tp.media/r?campaign_id=224&marker=822229&p=5998&sub_id=cruise&trs=617383&u=";
+const ylink=g=>TP+encodeURIComponent("https://yesim.app/regions/europe-esim/"+(g?"30days-"+g+"gb-esim-data-plan/":""));
+const KEY="cruisecalc1";
+let s={l:0,d:7,sea:3,u:"every",g:1,c:"att",n:1,w:null,tr:false};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v.d==="number")s={...s,...v}}catch(e){}
+const $=id=>document.getElementById(id);
+const usd=n=>"$"+n.toFixed(2);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const gbs=g=>g<1?Math.round(g*1000)+" MB":(Math.round(g*10)/10)+" GB";
+function cover(plans,need,cov){
+  const S=100,N=Math.ceil(need*S-1e-6);
+  if(N<=0)return {p:0,n:plans.map(()=>0)};
+  const c=plans.map(pl=>Math.max(1,Math.floor(cov(pl)*S+1e-6))),dp=[0],pk=[-1];
+  for(let x=1;x<=N;x++){dp[x]=Infinity;pk[x]=-1;
+    for(let i=0;i<plans.length;i++){const v=dp[Math.max(0,x-c[i])]+plans[i][2];if(v<dp[x]-1e-9){dp[x]=v;pk[x]=i}}}
+  const n=plans.map(()=>0);for(let x=N;x>0;x=Math.max(0,x-c[pk[x]]))n[pk[x]]++;
+  return {p:Math.round(dp[N]*100)/100,n};
+}
+function mix(plans,need){
+  const N=Math.max(1,Math.ceil(need-1e-9)),dp=[0],pk=[-1];
+  for(let x=1;x<=N;x++){dp[x]=Infinity;pk[x]=-1;
+    plans.forEach(([g,p],i)=>{const v=dp[Math.max(0,x-g)]+p;if(v<dp[x]-1e-9){dp[x]=v;pk[x]=i}})}
+  const n=plans.map(()=>0);for(let x=N;x>0;x=Math.max(0,x-plans[pk[x]][0]))n[pk[x]]++;
+  return {p:Math.round(dp[N]*100)/100,n};
+}
+const dur=v=>v+(v>1?" days":" day");
+const pdesc=(plans,n)=>plans.map((pl,i)=>n[i]?(n[i]>1?n[i]+" × ":"")+gbs(pl[0])+", "+dur(pl[1]):"").filter(Boolean).reverse().join(" + ");
+const gdesc=(plans,n)=>plans.map(([g],i)=>n[i]?(n[i]>1?n[i]+" × ":"")+g+" GB":"").filter(Boolean).reverse().join(" + ");
+function port(gb,d,tr){
+  if(gb<=1e-9)return {p:0,t:"",k:null,g:0};
+  const tier=(MEU.find(([x])=>x>=d)||MEU[MEU.length-1])[1],m=mix(tier,gb);
+  let best={p:m.p,t:"Maya Europe "+gdesc(tier,m.n),k:"maya",g:0};
+  if(!tr&&d<=30){const y=mix(YES,gb);if(y.p<best.p-1e-9)best={p:y.p,t:"Yesim Europe & UK "+gdesc(YES,y.n),k:"yesim",g:YES.filter((x,i)=>y.n[i]).map(x=>x[0]).pop()}}
+  return best;
+}
+function lineSel(){$("line").innerHTML=LINES.map((x,i)=>`<option value="${i}"${i===s.l?" selected":""}>${x[0].replace("&","&amp;")}</option>`).join("")}
+function useSel(){$("use").innerHTML=U.map(([k,l,t])=>`<button type="button" aria-pressed="${s.u===k}" data-k="${k}">${l}<small>${t}</small></button>`).join("");$("customrow").hidden=s.u!=="custom"}
+function carSel(){$("car").innerHTML=CAR.map(([k,l])=>`<button type="button" aria-pressed="${s.c===k}" data-c="${k}">${l}</button>`).join("")}
+const gpdNow=()=>s.u==="custom"?s.g:(U.find(x=>x[0]===s.u)||U[1])[3];
+const wifiDefault=()=>{const ln=LINES[s.l];return gpdNow()>1?ln[4]:ln[3]};
+function calc(){
+  const ln=LINES[s.l],D=s.d,S=Math.min(s.sea,D),P=D-S,g=gpdNow(),n=s.n,w=s.w==null?wifiDefault():s.w;
+  $("wifinote").textContent=(s.w==null?"":"Your price. ")+ln[5];
+  $("portnote").textContent=`${P} port day${P===1?"":"s"}.`;
+  const pt=port(P*g,D,s.tr);
+  // A: Saily at sea + Europe eSIM in port
+  let A;
+  if(ln[1]===0)A={p:Infinity,t:`Saily doesn't list ${ln[0]}.`};
+  else{const sea=cover(SAILY,S,([gb,v])=>Math.min(v>=D?S:Math.max(1,Math.round(v*S/D)),gb/g));
+    A={p:(sea.p+pt.p)*n,t:(S?"Saily cruise "+pdesc(SAILY,sea.n)+" for "+S+" sea day"+(S>1?"s":""):"No sea days")+(P?". Port days: "+pt.t+".":".")+(ln[1]===2?" Check your ship is on Saily's list.":"")};}
+  // B: GigSky Cruise + Europe for every day
+  let B;
+  if(ln[2]===0)B={p:Infinity,t:`GigSky doesn't list ${ln[0]}.`};
+  else{const gs=cover(GIG,D,([gb,v])=>Math.min(v,gb/g));
+    B={p:gs.p*n,t:"GigSky Cruise + Europe "+pdesc(GIG,gs.n)+", one eSIM at sea and in port."+(ln[2]===2?" Check your ship is on GigSky's list.":"")};}
+  // C: carrier day passes
+  const cr=CAR.find(x=>x[0]===s.c)||CAR[0];
+  let C;
+  if(cr[2]==null)C={p:Infinity,t:cr[0]==="T-Mobile"?"T-Mobile has no data plan on cruise ships.":"Check your carrier's cruise rates."};
+  else C={p:(S*cr[2]+P*cr[3])*n,t:`${S} sea day${S===1?"":"s"} at $${cr[2]} and ${P} port day${P===1?"":"s"} at $${cr[3]}. High speed for the first 0.5 GB a day only`+(g>0.5?", so this won't cover your use at full speed.":".")};
+  // D: ship Wi-Fi + Europe eSIM in port
+  const Dw={p:(w*D+pt.p)*n,t:`Ship Wi-Fi at ${usd(w)} a day for ${D} days`+(P?" + "+pt.t+" for time ashore.":".")};
+  const o=[["Saily at sea + Europe eSIM in port",A,"a"],["GigSky for sea and port",B,"b"],["Carrier day passes",C,"c"],["Ship Wi-Fi + Europe eSIM in port",Dw,"d"]];
+  const ok=o.filter(x=>isFinite(x[1].p)&&!(x[2]==="c"&&g>0.5)),min=Math.min(...ok.map(x=>x[1].p)),max=Math.max(...o.filter(x=>isFinite(x[1].p)).map(x=>x[1].p));
+  const tot=g*D;
+  $("gb").textContent=gbs(tot)+(n>1?" a phone":"");
+  $("gbnote").textContent=`${D} days: ${S} at sea and ${P} in port, about ${gbs(g)} a day`+(n>1?`, for ${n} phones.`:".");
+  $("opts").innerHTML=o.map(([nm,r,k])=>{const win=ok.length&&r.p===min&&ok.some(x=>x[2]===k);return `<div class="opt${win?" win":""}"><div class="lab"><span>${nm}${win?" · lowest":""}</span><b>${isFinite(r.p)?usd(r.p):"Not available"}</b></div><div class="bar"><i style="width:${isFinite(r.p)&&max>0?Math.max(4,r.p/max*100):0}%"></i></div><p>${r.t.replace(/&/g,"&amp;")}</p></div>`}).join("");
+  const k=ok.length?ok.find(x=>x[1].p===min)[2]:null,go=$("go"),go2=$("go2"),tip=$("tip");
+  go.hidden=go2.hidden=true;tip.hidden=true;
+  const pl=()=>{if(!P)return;go2.hidden=false;go2.href=pt.k==="yesim"?ylink(pt.g):L.maya;go2.textContent=pt.k==="yesim"?"Port days: Yesim "+pt.g+" GB":"Port days: Maya Europe"};
+  if(k==="a"){if(S){go.hidden=false;go.href=L.saily;go.textContent="Get Saily's cruise plan"}pl()}
+  else if(k==="b"){go.hidden=false;go.href=L.gig;go.textContent="See GigSky's cruise plans"}
+  else if(k==="c"){tip.hidden=false;tip.textContent=`Add ${cr[0]}'s pass in its app before you board, and it charges only on days you use it.`}
+  else if(k==="d"){tip.hidden=false;tip.textContent=w>0?"Buy the Wi-Fi package in your cruise planner before you sail; it's usually cheaper than on board.":P?"Your fare includes Wi-Fi, so you only need a Europe eSIM for time ashore.":"Your fare includes Wi-Fi, so you don't need anything else.";pl()}
+  save();
+}
+lineSel();useSel();carSel();
+const syncSea=()=>{const e=$("sea");e.max=s.d;if(s.sea>s.d)s.sea=s.d;e.value=$("sean").value=s.sea;$("sean").max=s.d};
+$("days").value=$("daysn").value=s.d;syncSea();$("gbday").value=s.g;$("phones").value=s.n;$("tr").checked=!!s.tr;
+const showW=()=>{$("wifi").value=(s.w==null?wifiDefault():s.w).toFixed(2)};
+showW();calc();
+$("line").addEventListener("change",e=>{s.l=+e.target.value||0;s.w=null;showW();calc()});
+$("use").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;s.u=b.dataset.k;useSel();if(s.w==null)showW();calc()});
+$("car").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;s.c=b.dataset.c;carSel();calc()});
+const setD=v=>{s.d=Math.min(30,Math.max(2,Math.round(+v||2)));$("days").value=$("daysn").value=s.d;syncSea();calc()};
+$("days").addEventListener("input",e=>setD(e.target.value));
+$("daysn").addEventListener("change",e=>setD(e.target.value));
+const setS=v=>{s.sea=Math.min(s.d,Math.max(0,Math.round(+v||0)));syncSea();calc()};
+$("sea").addEventListener("input",e=>setS(e.target.value));
+$("sean").addEventListener("change",e=>setS(e.target.value));
+$("gbday").addEventListener("change",e=>{s.g=Math.min(5,Math.max(.1,+e.target.value||1));e.target.value=s.g;if(s.w==null)showW();calc()});
+$("phones").addEventListener("change",e=>{s.n=Math.min(6,Math.max(1,Math.round(+e.target.value||1)));e.target.value=s.n;calc()});
+$("wifi").addEventListener("change",e=>{const v=+e.target.value;s.w=isFinite(v)&&v>=0?Math.min(80,v):null;showW();calc()});
+$("tr").addEventListener("change",e=>{s.tr=e.target.checked;calc()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+}
+</script>
+</body>
+</html>
